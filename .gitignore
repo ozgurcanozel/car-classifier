@@ -56,3 +56,12 @@ htmlcov/
 
 # pyenv
 # .python-version
+# IDE settings (PyCharm / VS Code)
+.idea/
+.vscode/
+
+# Project specific
+data/
+stanford_cars/
+*.zip
+kaggle.json
