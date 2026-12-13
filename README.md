@@ -2,7 +2,14 @@
 
 Fine-grained car recognition (**make, model and year**) on the Stanford Cars dataset (196 classes), built with **transfer learning** on EfficientNet-B0 in PyTorch and served as a **Gradio** web app.
 
-![Web app demo](assets/demo.png)
+![Web app demo – Bentley Continental GT Coupe 2012](assets/demo_bentley.png)
+
+## Example predictions
+
+| Mercedes-Benz C-Class Sedan 2012 | Bentley Continental GT Coupe 2012 |
+| --- | --- |
+| ![Mercedes-Benz C-Class prediction](assets/demo_mercedes.png) | ![Bentley Continental GT prediction](assets/demo_bentley.png) |
+| Predicted with 100% confidence. | 89% for the 2012 model, 11% for the 2007 model – the model separates two generations of the same car. |
 
 ## Results
 
@@ -28,8 +35,6 @@ The training and test images go through different pipelines:
 | Normalize | ImageNet mean/std | ImageNet mean/std |
 
 Data augmentation is applied only to the training set; the test set and the web app use the exact preprocessing the pretrained weights expect (`EfficientNet_B0_Weights.DEFAULT.transforms()`).
-
-![Augmentation examples](assets/augmentation.png)
 
 The web app also shows **what the model actually sees**: the uploaded photo after the test transformation (224×224, de-normalized for display).
 
@@ -67,6 +72,8 @@ python app.py
 ```
 
 Then open http://127.0.0.1:7860 in your browser and upload a car photo.
+
+![Web app interface](assets/app_interface.png)
 
 ## Limitations
 
